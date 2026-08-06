@@ -4,7 +4,7 @@ const globalForPrisma = globalThis as unknown as {
     prisma: PrismaClient | undefined
 }
 
-// Khởi tạo Prisma thuần túy, tự động đọc biến DATABASE_URL trên Vercel
+// Khởi tạo PrismaClient trực tiếp, tự nạp biến môi trường DATABASE_URL từ Vercel
 export const prisma: PrismaClient =
     globalForPrisma.prisma ?? new PrismaClient()
 
