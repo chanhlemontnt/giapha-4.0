@@ -16,7 +16,7 @@ function createPrismaClient(): PrismaClient {
         url: dbUrl,
     })
 
-    return new PrismaClient({ adapter })
+    return new PrismaClient({ adapter } as any)
 }
 
 export const prisma: PrismaClient =
