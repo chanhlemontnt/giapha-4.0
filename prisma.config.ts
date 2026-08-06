@@ -7,6 +7,7 @@ export default defineConfig({
         path: 'prisma/migrations',
     },
     datasource: {
-        url: env('DATABASE_URL'),
+        // Ưu tiên dùng DIRECT_URL để chạy lệnh database, nếu không có mới dùng DATABASE_URL
+        url: env('DIRECT_URL') || env('DATABASE_URL'),
     },
 })
