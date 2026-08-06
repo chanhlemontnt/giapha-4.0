@@ -1,4 +1,5 @@
 # =============================================================================
+# =============================================================================
 # Stage 1: Install dependencies
 # =============================================================================
 FROM node:22-alpine AS deps
@@ -6,9 +7,12 @@ FROM node:22-alpine AS deps
 RUN apk add --no-cache libc6-compat python3 make g++
 WORKDIR /app
 COPY package.json package-lock.json ./
-# Xóa bỏ --ignore-scripts để Docker biên dịch thư viện better-sqlite3
-RUN npm ci
 
+# 1. Chạy npm ci kèm ignore-scripts để bỏ qua việc dựng Prisma generate sớm
+RUN npm ci --ignore-scripts
+
+# 2. Ép riêng thư viện better-sqlite3 tiến hành biên dịch C++ từ mã nguồn
+RUN npm rebuild better-sqlite3
 # =============================================================================
 # Stage 2: Build the application
 # =============================================================================
