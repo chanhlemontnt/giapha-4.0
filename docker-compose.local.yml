@@ -1,5 +1,6 @@
 # Override cho chế độ local (SQLite)
 # Dùng: docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
+# Override cho chế độ local (SQLite)
 services:
   family-tree:
     environment:
@@ -8,7 +9,4 @@ services:
       - LOCAL_AUTH_DISABLED=true
       - NEXT_PUBLIC_LOCAL_AUTH_DISABLED=true
     volumes:
-      - family-data:/app/data
-
-volumes:
-  family-data:
+      - ./data:/app/data
