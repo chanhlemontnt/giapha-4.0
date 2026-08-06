@@ -2,12 +2,12 @@
 # Stage 1: Install dependencies
 # =============================================================================
 FROM node:22-alpine AS deps
-
-RUN apk add --no-cache libc6-compat
+# Bổ sung python3, make, g++ để biên dịch mã nguồn C++ của SQLite
+RUN apk add --no-cache libc6-compat python3 make g++
 WORKDIR /app
-
 COPY package.json package-lock.json ./
-RUN npm ci --ignore-scripts
+# Xóa bỏ --ignore-scripts để Docker biên dịch thư viện better-sqlite3
+RUN npm ci
 
 # =============================================================================
 # Stage 2: Build the application
