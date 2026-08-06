@@ -12,7 +12,7 @@ export default async function DashboardPage() {
           Xin chào, {user?.name ?? 'bạn'}!
         </h1>
         <p className="text-muted-foreground">
-          Chào mừng bạn đến với Gia Phả 365
+          custom by lemon.tnt
         </p>
       </div>
       <DashboardStats />

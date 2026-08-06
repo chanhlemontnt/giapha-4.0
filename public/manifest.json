@@ -1,7 +1,7 @@
 {
-  "name": "Gia Phả 365 - Quản lý gia phả trực tuyến",
-  "short_name": "Gia Phả 365",
-  "description": "Ứng dụng xây dựng gia phả trực tuyến cho gia đình Việt Nam",
+  "name": "Quản lý gia phả trực tuyến",
+  "short_name": "Gia Phả ",
+  "description": "Gia phả by lemon.tnt",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
