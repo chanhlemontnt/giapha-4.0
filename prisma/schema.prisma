@@ -2,8 +2,7 @@
 // Field names dùng camelCase (TypeScript convention), @map snake_case (DB column names)
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
